@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eye World — Marketing Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #08090d;
+  --bg2:       #0f1118;
+  --bg3:       #161924;
+  --bg4:       #1d2130;
+  --border:    rgba(255,255,255,0.06);
+  --border2:   rgba(255,255,255,0.11);
+  --text:      #e9eaf2;
+  --muted:     #6b6f85;
+  --dim:       #9296ab;
+
+  --blue:      #3d87ff;
+  --teal:      #00d4aa;
+  --amber:     #f59e0b;
+  --coral:     #ff5757;
+  --purple:    #a78bfa;
+  --green:     #34d399;
+  --pink:      #f472b6;
+
+  --blue-bg:   rgba(61,135,255,0.08);
+  --teal-bg:   rgba(0,212,170,0.08);
+  --amber-bg:  rgba(245,158,11,0.08);
+  --coral-bg:  rgba(255,87,87,0.08);
+  --purple-bg: rgba(167,139,250,0.08);
+  --green-bg:  rgba(52,211,153,0.08);
+  --pink-bg:   rgba(244,114,182,0.08);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(160deg, #07080d 0%, #0a0e1a 40%, #080d18 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 52px 40px 38px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(61,135,255,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: 20%;
+  width: 400px; height: 300px;
+  background: radial-gradient(circle, rgba(0,212,170,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+.header-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.header-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.header-logo {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.header-brand-text { }
+.header-brand-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text); }
+.header-brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; }
+.header-date { font-family: var(--font-mono); font-size: 11px; color: var(--muted); background: var(--bg3); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+.header h1 { font-family: var(--font-display); font-size: clamp(26px, 4vw, 44px); font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 10px; }
+.header h1 .accent { color: var(--blue); }
+.header h1 .accent2 { color: var(--teal); }
+.header-desc { color: var(--dim); font-size: 14px; max-width: 520px; line-height: 1.6; margin-bottom: 28px; }
+.header-kpis { display: flex; gap: 10px; flex-wrap: wrap; }
+.kpi-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+.kpi-chip .kval { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.kpi-chip .klabel { color: var(--muted); font-size: 11px; }
+
+/* ── ALERT BANNER ── */
+.alert-banner {
+  background: rgba(255,87,87,0.06);
+  border-bottom: 1px solid rgba(255,87,87,0.15);
+  padding: 10px 40px;
+}
+.alert-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.alert-dot { width: 7px; height: 7px; background: var(--coral); border-radius: 50%; flex-shrink: 0; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.alert-text { font-size: 12.5px; color: var(--dim); }
+.alert-text strong { color: var(--coral); font-weight: 600; }
+
+/* ── NAV TABS ── */
+.nav-wrapper {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(8,9,13,0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav { display: flex; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 24px; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0;
+  padding: 15px 20px;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  user-select: none;
+  display: flex; align-items: center; gap: 7px;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.nav-tab .badge {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  background: var(--blue-bg);
+  color: var(--blue);
+  padding: 2px 6px; border-radius: 4px;
+}
+
+/* ── MAIN ── */
+.main { max-width: 1100px; margin: 0 auto; padding: 36px 24px 80px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTION HEADING ── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700;
+  margin-bottom: 6px;
+}
+.section-sub { color: var(--muted); font-size: 13.5px; margin-bottom: 28px; }
+
+/* ── GRID HELPERS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+@media(max-width:860px){ .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr 1fr; } }
+@media(max-width:540px){ .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr; } }
+
+/* ── STAT CARD ── */
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  position: relative; overflow: hidden;
+}
+.stat-card .sc-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.stat-card .sc-val { font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.stat-card .sc-sub { font-size: 12px; color: var(--muted); }
+.stat-card .sc-trend { font-family: var(--font-mono); font-size: 11px; margin-top: 6px; }
+.stat-card .up { color: var(--green); }
+.stat-card .down { color: var(--coral); }
+.stat-card .warn { color: var(--amber); }
+.stat-card .sc-glow {
+  position: absolute; top:-30px; right:-30px;
+  width:120px; height:120px; border-radius:50%;
+  opacity:0.06; pointer-events:none;
+}
+
+/* ── PANEL CARD ── */
+.panel {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.panel h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.panel h4 { font-size: 13px; font-weight: 600; color: var(--dim); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; margin-top: 16px; }
+.panel p { color: var(--dim); font-size: 13.5px; line-height: 1.7; margin-bottom: 10px; }
+.panel p:last-child { margin-bottom: 0; }
+
+/* ── PROBLEM TAG ── */
+.problem-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 600;
+  padding: 4px 10px; border-radius: 6px;
+  margin: 3px 3px 3px 0;
+}
+.p-critical { background: rgba(255,87,87,0.1); color: var(--coral); border: 1px solid rgba(255,87,87,0.2); }
+.p-warning  { background: rgba(245,158,11,0.1); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+.p-info     { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(61,135,255,0.2); }
+.p-good     { background: var(--green-bg); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+
+/* ── TASK / CHECKLIST ITEM ── */
+.task-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.task-item:hover { border-color: var(--border2); background: var(--bg4); }
+.task-item.done { opacity: 0.5; }
+.task-item.done .task-title { text-decoration: line-through; color: var(--muted); }
+.task-cb {
+  width: 18px; height: 18px; min-width: 18px;
+  border: 1.5px solid var(--border2);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px; font-size: 10px;
+  transition: all 0.2s;
+}
+.task-item.done .task-cb { background: var(--green); border-color: var(--green); color: #000; }
+.task-title { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.task-meta { font-size: 12px; color: var(--muted); }
+.task-priority {
+  margin-left: auto; flex-shrink: 0;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 3px 7px; border-radius: 4px;
+}
+.pri-high   { background: var(--coral-bg); color: var(--coral); }
+.pri-med    { background: var(--amber-bg); color: var(--amber); }
+.pri-low    { background: var(--green-bg); color: var(--green); }
+.pri-info   { background: var(--blue-bg); color: var(--blue); }
+
+/* ── PHASE CARD (plan) ── */
+.phase-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative; overflow: hidden;
+}
+.phase-card::before {
+  content: '';
+  position: absolute; left:0; top:0; bottom:0;
+  width: 3px;
+  border-radius: 14px 0 0 14px;
+}
+.phase-card:hover { border-color: var(--border2); background: var(--bg3); }
+.phase-card.open { background: var(--bg3); border-color: var(--border2); }
+.pc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.pc-left { display: flex; align-items: flex-start; gap: 13px; flex:1; }
+.pc-icon { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.pc-num { font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+.pc-title { font-size: 14.5px; font-weight: 600; color: var(--text); }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tag { font-size: 10.5px; padding: 2px 8px; border-radius: 5px; font-weight: 500; }
+.pc-arrow { color: var(--muted); font-size: 16px; transition: transform 0.25s; flex-shrink: 0; margin-top: 4px; }
+.phase-card.open .pc-arrow { transform: rotate(90deg); }
+.pc-body { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.phase-card.open .pc-body { display: block; }
+.pc-body p { color: var(--dim); font-size: 13.5px; line-height: 1.7; margin-bottom: 10px; }
+.pc-status {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 12.5px;
+}
+.pc-status.status-done { background: var(--green-bg); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+.pc-status.status-active { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+.pc-status.status-todo { background: var(--coral-bg); color: var(--coral); border: 1px solid rgba(255,87,87,0.2); }
+.pc-status.status-partial { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(61,135,255,0.2); }
+.pc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.action-item {
+  font-size: 12px; color: var(--dim);
+  background: var(--bg4); border: 1px solid var(--border);
+  padding: 5px 10px; border-radius: 6px;
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* ── KPI TABLE ── */
+.kpi-table { width: 100%; border-collapse: collapse; }
+.kpi-table th { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.kpi-table td { font-size: 13px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: top; }
+.kpi-table tr:last-child td { border-bottom: none; }
+.kpi-table tr:hover td { background: rgba(255,255,255,0.015); }
+.mono { font-family: var(--font-mono); font-size: 12px; }
+
+/* ── PROGRESS RING ── */
+.prog-ring { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+.prog-bar-wrap { flex: 1; }
+.prog-bar-label { font-size: 12px; color: var(--dim); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.prog-bar-track { height: 6px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.prog-bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+.prog-pct { font-family: var(--font-display); font-size: 16px; font-weight: 700; white-space: nowrap; }
+
+/* ── TIMELINE ITEM ── */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before { content:''; position:absolute; left:8px; top:6px; bottom:0; width:1px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 18px; }
+.tl-item::before { content:''; position:absolute; left:-23px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--bg3); border:2px solid var(--border2); }
+.tl-item.done::before { background: var(--green); border-color: var(--green); }
+.tl-item.active::before { background: var(--amber); border-color: var(--amber); animation: pulse 2s infinite; }
+.tl-item.pending::before { background: var(--bg4); border-color: var(--border); }
+.tl-date { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+.tl-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.tl-desc { font-size: 12.5px; color: var(--muted); }
+
+/* ── ENTITY BADGE ── */
+.entity-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.3px;
+  padding: 3px 9px; border-radius: 6px;
+}
+.ent-ihab    { background: rgba(61,135,255,0.1); color: var(--blue); border: 1px solid rgba(61,135,255,0.2); }
+.ent-eyeworld { background: rgba(0,212,170,0.1); color: var(--teal); border: 1px solid rgba(0,212,170,0.2); }
+.ent-topcare  { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.2); }
+.ent-all      { background: rgba(245,158,11,0.1); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+
+/* ── NOTE BOX ── */
+.note-box { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.18); border-radius: 10px; padding: 13px 16px; margin: 12px 0; }
+.note-box.note-red { background: rgba(255,87,87,0.06); border-color: rgba(255,87,87,0.18); }
+.note-box.note-blue { background: rgba(61,135,255,0.06); border-color: rgba(61,135,255,0.18); }
+.note-box.note-green { background: rgba(52,211,153,0.06); border-color: rgba(52,211,153,0.18); }
+.note-icon { font-size: 13px; margin-right: 6px; }
+.note-box p { color: var(--dim); font-size: 13px; margin: 0; }
+.note-box strong { color: var(--text); }
+
+/* ── FILTER ROW ── */
+.filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+.filter-pill {
+  font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--bg2); color: var(--muted);
+  cursor: pointer; transition: all 0.18s; user-select: none;
+}
+.filter-pill:hover { border-color: var(--border2); color: var(--text); }
+.filter-pill.active { background: rgba(61,135,255,0.12); border-color: rgba(61,135,255,0.35); color: var(--blue); }
+
+/* ── SEARCH ── */
+.search-box {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 16px; margin-bottom: 22px;
+}
+.search-box input { background: none; border: none; outline: none; color: var(--text); font-family: var(--font-body); font-size: 13.5px; width: 100%; }
+.search-box input::placeholder { color: var(--muted); }
+
+/* ── OVERALL PROGRESS ── */
+.overall-progress {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 24px;
+}
+.op-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+.op-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.op-count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.op-bar { height: 6px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.op-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); border-radius: 3px; transition: width 0.5s ease; }
+
+/* ── PHASE HEADER PILL ── */
+.phase-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 6px;
+  margin-bottom: 10px; margin-top: 22px;
+}
+
+/* ── TRACKING TABLE ── */
+.track-row {
+  display: grid;
+  grid-template-columns: 1fr 90px 90px 90px 100px;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 8px;
+  margin-bottom: 6px; align-items: center; font-size: 13px;
+}
+.track-header {
+  display: grid;
+  grid-template-columns: 1fr 90px 90px 90px 100px;
+  gap: 8px;
+  padding: 7px 14px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 6px;
+}
+.track-val { font-family: var(--font-mono); font-size: 12.5px; color: var(--text); }
+.track-target { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.status-pill {
+  font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+}
+.sp-red    { background: var(--coral-bg); color: var(--coral); }
+.sp-green  { background: var(--green-bg); color: var(--green); }
+.sp-amber  { background: var(--amber-bg); color: var(--amber); }
+.sp-blue   { background: var(--blue-bg); color: var(--blue); }
+
+/* ── CHANNEL ROW ── */
+.channel-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
+  margin-bottom: 8px;
+}
+.channel-icon { font-size: 20px; flex-shrink: 0; width: 36px; text-align: center; }
+.channel-info { flex: 1; }
+.channel-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.channel-desc { font-size: 12px; color: var(--muted); }
+.channel-status { flex-shrink: 0; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .header { padding: 32px 20px 24px; }
+  .main { padding: 24px 16px 60px; }
+  .track-row,.track-header { grid-template-columns: 1fr 70px 80px; }
+  .track-row > *:nth-child(3),.track-row > *:nth-child(4),
+  .track-header > *:nth-child(3),.track-header > *:nth-child(4) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <div class="header-brand">
+          <div class="header-logo">👁️</div>
+          <div class="header-brand-text">
+            <div class="header-brand-name">Eye World Hospital</div>
+            <div class="header-brand-sub">Marketing Command Center · 3-Brand System</div>
+          </div>
+        </div>
+        <h1>The <span class="accent">Live</span> Marketing<br><span class="accent2">Plan & Monitor</span></h1>
+        <p class="header-desc">Full-stack marketing guide, issue tracker, KPI monitor, and execution system — built on real audit data from Dec 2025 to present.</p>
+      </div>
+      <div class="header-date" id="live-date">Loading…</div>
+    </div>
+    <div class="header-kpis">
+      <div class="kpi-chip"><span class="kval" style="color:var(--teal)">265K</span><div><div class="klabel">Total FB Followers</div></div></div>
+      <div class="kpi-chip"><span class="kval" style="color:var(--blue)">6.46%</span><div><div class="klabel">Top Page ER</div></div></div>
+      <div class="kpi-chip"><span class="kval" style="color:var(--amber)">EGP 0.86</span><div><div class="klabel">Google Avg CPC</div></div></div>
+      <div class="kpi-chip"><span class="kval" style="color:var(--coral)">0</span><div><div class="klabel">Conversions Tracked</div></div></div>
+      <div class="kpi-chip"><span class="kval" style="color:var(--purple)">3</span><div><div class="klabel">Active Brands</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT BANNER -->
+<div class="alert-banner">
+  <div class="alert-inner">
+    <div class="alert-dot"></div>
+    <div class="alert-text"><strong>4 Critical Issues Logged:</strong> Zero conversion tracking · Search campaigns paused · Top Care page dormant · No marketing-reception communication pipeline</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrapper">
+  <div class="nav">
+    <div class="nav-tab active" onclick="switchTab('overview',this)">📊 Overview</div>
+    <div class="nav-tab" onclick="switchTab('plan',this)">📋 Marketing Plan <span class="badge">28</span></div>
+    <div class="nav-tab" onclick="switchTab('issues',this)">⚠️ Issues & Fixes <span class="badge" style="background:var(--coral-bg);color:var(--coral)">4</span></div>
+    <div class="nav-tab" onclick="switchTab('kpis',this)">📈 KPI Tracker</div>
+    <div class="nav-tab" onclick="switchTab('channels',this)">📡 Channels</div>
+    <div class="nav-tab" onclick="switchTab('actions',this)">✅ Action Log</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════ OVERVIEW TAB ═══════════ -->
+<div id="tab-overview" class="tab-panel active">
+  <div class="section-title">Ecosystem Snapshot</div>
+  <div class="section-sub">Real data from Facebook Ecosystem Audit + Google Ads Workbook · Dec 2025 – March 2026</div>
+
+  <!-- STAT GRID -->
+  <div class="grid-4" style="margin-bottom:20px">
+    <div class="stat-card">
+      <div class="sc-glow" style="background:var(--teal)"></div>
+      <div class="sc-label">Eye World Hospital</div>
+      <div class="sc-val" style="color:var(--teal)">184K</div>
+      <div class="sc-sub">Followers · 69.5% of network</div>
+      <div class="sc-trend up">↑ +135 this month · 6.46% ER</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-glow" style="background:var(--blue)"></div>
+      <div class="sc-label">Dr. Ihab Page</div>
+      <div class="sc-val" style="color:var(--blue)">76K</div>
+      <div class="sc-sub">Followers · 97.9% of video views</div>
+      <div class="sc-trend warn">⚡ 3.05% ER — below potential</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-glow" style="background:var(--purple)"></div>
+      <div class="sc-label">Top Care</div>
+      <div class="sc-val" style="color:var(--purple)">2,040</div>
+      <div class="sc-sub">Followers · almost no activity</div>
+      <div class="sc-trend down">↓ 1.13% ER — needs activation</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-glow" style="background:var(--amber)"></div>
+      <div class="sc-label">Google Ads Spend</div>
+      <div class="sc-val" style="color:var(--amber)">7,175</div>
+      <div class="sc-sub">EGP · Dec 2025 – Mar 2026</div>
+      <div class="sc-trend up">✓ 15.53% CTR · 1 active campaign</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <!-- BRAND HEALTH -->
+    <div class="panel">
+      <h3>🏥 Brand Health by Entity</h3>
+      <div class="prog-ring">
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-label"><span>Eye World Hospital</span><span style="color:var(--teal)">Strong</span></div>
+          <div class="prog-bar-track"><div class="prog-bar-fill" style="width:75%;background:var(--teal)"></div></div>
+        </div>
+        <div class="prog-pct" style="color:var(--teal)">75%</div>
+      </div>
+      <div class="prog-ring">
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-label"><span>Dr. Ihab Personal Brand</span><span style="color:var(--blue)">Growing</span></div>
+          <div class="prog-bar-track"><div class="prog-bar-fill" style="width:58%;background:var(--blue)"></div></div>
+        </div>
+        <div class="prog-pct" style="color:var(--blue)">58%</div>
+      </div>
+      <div class="prog-ring">
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-label"><span>Top Care</span><span style="color:var(--coral)">Critical</span></div>
+          <div class="prog-bar-track"><div class="prog-bar-fill" style="width:12%;background:var(--coral)"></div></div>
+        </div>
+        <div class="prog-pct" style="color:var(--coral)">12%</div>
+      </div>
+      <div class="prog-ring">
+        <div class="prog-bar-wrap">
+          <div class="prog-bar-label"><span>Noor Foundation</span><span style="color:var(--coral)">Dormant</span></div>
+          <div class="prog-bar-track"><div class="prog-bar-fill" style="width:2%;background:var(--coral)"></div></div>
+        </div>
+        <div class="prog-pct" style="color:var(--coral)">2%</div>
+      </div>
+    </div>
+
+    <!-- GOOGLE ADS SNAPSHOT -->
+    <div class="panel">
+      <h3>🎯 Google Ads Snapshot</h3>
+      <table class="kpi-table">
+        <tr><th>Metric</th><th>Value</th><th>Status</th></tr>
+        <tr><td>Total Clicks</td><td class="mono">8,321</td><td><span class="status-pill sp-green">OK</span></td></tr>
+        <tr><td>Impressions</td><td class="mono">53,580</td><td><span class="status-pill sp-green">OK</span></td></tr>
+        <tr><td>CTR</td><td class="mono">15.53%</td><td><span class="status-pill sp-green">Excellent</span></td></tr>
+        <tr><td>Avg CPC</td><td class="mono">EGP 0.86</td><td><span class="status-pill sp-green">Efficient</span></td></tr>
+        <tr><td>Active Campaigns</td><td class="mono">1 / 25</td><td><span class="status-pill sp-red">Critical</span></td></tr>
+        <tr><td>Search Campaigns</td><td class="mono">0 active</td><td><span class="status-pill sp-red">All Paused</span></td></tr>
+        <tr><td>Conversions</td><td class="mono">0</td><td><span class="status-pill sp-red">Not Tracked</span></td></tr>
+        <tr><td>Top Geography</td><td class="mono">Algeria</td><td><span class="status-pill sp-amber">Investigate</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TOP GEOGRAPHIC FINDING -->
+  <div class="panel">
+    <h3>🌍 Surprising Geographic Finding</h3>
+    <div class="grid-3" style="margin-top:6px">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Algeria</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--blue)">3,305</div>
+        <div style="font-size:12px;color:var(--muted)">clicks · 24.5% CTR</div>
+        <div style="margin-top:6px"><span class="problem-tag p-warning">⚡ Unexpected #1</span></div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Egypt</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--teal)">3,016</div>
+        <div style="font-size:12px;color:var(--muted)">clicks · 10.1% CTR</div>
+        <div style="margin-top:6px"><span class="problem-tag p-info">Primary Market</span></div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Libya</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--purple)">1,468</div>
+        <div style="font-size:12px;color:var(--muted)">clicks · 25.8% CTR</div>
+        <div style="margin-top:6px"><span class="problem-tag p-good">High Intent</span></div>
+      </div>
+    </div>
+    <div class="note-box" style="margin-top:14px">
+      <p><span class="note-icon">💡</span><strong>Action Required:</strong> Algeria is outperforming Egypt in clicks. This could be organic audience overlap or a campaign targeting issue. Investigate whether this is intentional (medical tourism potential) or wasted spend that should be redirected to Egypt & Gulf markets.</p>
+    </div>
+  </div>
+
+</div><!-- end overview -->
+
+
+<!-- ═══════════ PLAN TAB ═══════════ -->
+<div id="tab-plan" class="tab-panel">
+  <div class="section-title">Full Marketing Plan</div>
+  <div class="section-sub">28 components across 6 phases — each mapped to Eye World's current status</div>
+
+  <div class="overall-progress">
+    <div class="op-top">
+      <div class="op-title">Plan Completion</div>
+      <div class="op-count" id="plan-progress-text">0 / 28 completed</div>
+    </div>
+    <div class="op-bar"><div class="op-fill" id="plan-progress-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="search-box">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="plan-search" placeholder="Search plan components — e.g. 'SEO', 'funnel', 'CRM'…" oninput="filterPlan(this.value)">
+  </div>
+
+  <div class="filter-row">
+    <div class="filter-pill active" onclick="filterPlanPhase('all',this)">All Phases</div>
+    <div class="filter-pill" onclick="filterPlanPhase('discovery',this)">🔍 Discovery</div>
+    <div class="filter-pill" onclick="filterPlanPhase('strategy',this)">🧭 Strategy</div>
+    <div class="filter-pill" onclick="filterPlanPhase('planning',this)">📐 Planning</div>
+    <div class="filter-pill" onclick="filterPlanPhase('execution',this)">⚙️ Execution</div>
+    <div class="filter-pill" onclick="filterPlanPhase('measurement',this)">📊 Measurement</div>
+    <div class="filter-pill" onclick="filterPlanPhase('advanced',this)">🚀 Advanced</div>
+  </div>
+
+  <div id="plan-cards">
+
+    <!-- PHASE 1: DISCOVERY -->
+    <div class="phase-pill blue-bg" style="color:var(--blue)" data-phase-label="discovery">Phase 1 — Discovery & Research</div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="discovery" data-search="client brief onboarding audit goals">
+      <div style="background:var(--blue)" class="phase-card::before"></div>
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon blue-bg">📋</div>
+          <div>
+            <div class="pc-num">01 · Discovery</div>
+            <div class="pc-title">Client Brief & Onboarding</div>
+            <div class="pc-tags">
+              <span class="tag blue-bg" style="color:var(--blue)">Foundation</span>
+              <span class="entity-badge ent-all">All Brands</span>
+            </div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Full intake of client goals, history, assets, tone, budget, and stakeholder expectations. For Eye World this means separate briefs for each of the three brands (Dr. Ihab, Eye World Hospital, Top Care) while identifying shared infrastructure and resources.</p>
+        <div class="pc-status status-partial">⚡ Partially done — strategy document exists but formal brief per brand not yet formalized</div>
+        <div class="pc-actions">
+          <span class="action-item">📄 Formalize 3-brand brief document</span>
+          <span class="action-item">🎯 Align on KPIs per brand</span>
+          <span class="action-item">💰 Confirm budget split</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="discovery" data-search="digital audit assets social facebook google instagram">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon blue-bg">🔍</div>
+          <div>
+            <div class="pc-num">02 · Discovery</div>
+            <div class="pc-title">Digital Assets Audit</div>
+            <div class="pc-tags"><span class="tag blue-bg" style="color:var(--blue)">Foundation</span><span class="entity-badge ent-all">All Brands</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Full inventory of all owned digital assets — Facebook pages (4 mapped), Google Ads account (25 campaigns), website, Instagram, YouTube. The Facebook audit and Google Ads workbook are complete. Instagram, YouTube, website, and Google Business Profile still need formal audit.</p>
+        <div class="pc-status status-partial">⚡ 50% done — Facebook + Google Ads audited. Instagram/YouTube/Website pending.</div>
+        <div class="pc-actions">
+          <span class="action-item">📸 Audit Instagram accounts</span>
+          <span class="action-item">▶️ Audit YouTube channel</span>
+          <span class="action-item">🌐 Website technical audit</span>
+          <span class="action-item">📍 Google Business Profile check</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="discovery" data-search="SWOT strengths weaknesses opportunities threats">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon blue-bg">⚖️</div>
+          <div>
+            <div class="pc-num">03 · Discovery</div>
+            <div class="pc-title">SWOT Analysis</div>
+            <div class="pc-tags"><span class="tag blue-bg" style="color:var(--blue)">Foundation</span><span class="entity-badge ent-all">All Brands</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p><strong>Key strengths already identified:</strong> Dr. Ihab's unmatched credentials (FRCS, MEACO VP, 30+ years), strong organic reach (beats paid), GAHAR accreditation for Top Care, existing 265K FB audience. <strong>Key weaknesses:</strong> zero conversion tracking, silent reception team, 17/25 campaigns paused, Top Care near-invisible.</p>
+        <div class="pc-status status-todo">⭕ Not formally documented — needs structured output</div>
+        <div class="pc-actions">
+          <span class="action-item">📝 Draft formal SWOT per brand</span>
+          <span class="action-item">🔄 Map cross-brand synergies</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="discovery" data-search="competitor analysis benchmarking rival">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon blue-bg">🏁</div>
+          <div>
+            <div class="pc-num">04 · Discovery</div>
+            <div class="pc-title">Competitor Analysis</div>
+            <div class="pc-tags"><span class="tag blue-bg" style="color:var(--blue)">Foundation</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Map 3–5 competitors per brand tier: top ophthalmology hospitals in Egypt (El Maghraby, Cairo Eye, Dar Al Fouad), premium dermatology/aesthetic clinics for Top Care, and international retina specialists for Dr. Ihab's medical tourism positioning. Use Facebook Ad Library, SEMrush, Google Maps reviews.</p>
+        <div class="pc-status status-todo">⭕ Not yet done</div>
+        <div class="pc-actions">
+          <span class="action-item">🔎 Map top 5 ophthalmology competitors</span>
+          <span class="action-item">📊 Facebook Ad Library analysis</span>
+          <span class="action-item">⭐ Google reviews benchmark</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="discovery" data-search="audience personas buyer profile target market">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon blue-bg">👤</div>
+          <div>
+            <div class="pc-num">05 · Discovery</div>
+            <div class="pc-title">Audience Research & Buyer Personas</div>
+            <div class="pc-tags"><span class="tag blue-bg" style="color:var(--blue)">Foundation</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Six personas already defined at strategy level: Class A patients, Medical Tourists (GCC), Complex Cases, Insurance Patients, Bridal Market (F 22–40), Executive Market (M 30–50). Need to formalize these with psychographic depth, preferred channels per persona, and purchase triggers.</p>
+        <div class="pc-status status-partial">⚡ Partially done — personas identified, not fully profiled</div>
+        <div class="pc-actions">
+          <span class="action-item">👥 Build full persona cards x6</span>
+          <span class="action-item">📱 Map channel preference per persona</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2: STRATEGY -->
+    <div class="phase-pill teal-bg" style="color:var(--teal);margin-top:24px" data-phase-label="strategy">Phase 2 — Strategy Foundations</div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="strategy" data-search="marketing overview framework objectives vision SMART">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon teal-bg">🧭</div>
+          <div>
+            <div class="pc-num">06 · Strategy</div>
+            <div class="pc-title">Marketing Overview & Strategic Framework</div>
+            <div class="pc-tags"><span class="tag teal-bg" style="color:var(--teal)">Core Strategy</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>The master document is partially built (Document 1 provided). 90-day KPIs defined: +50% reach, +40% tech inquiries, +15% market share, 200–300 new governorate patients/month, 95% VIP parking satisfaction. Needs to be finalized into a single locked strategic document with SMART goal formatting and responsibility ownership.</p>
+        <div class="pc-status status-partial">⚡ Foundation built — needs finalization and sign-off</div>
+        <div class="pc-actions">
+          <span class="action-item">📌 Lock SMART KPIs per brand</span>
+          <span class="action-item">✍️ Finalize north star document</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="strategy" data-search="brand identity voice guidelines visual tone">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon teal-bg">🎨</div>
+          <div>
+            <div class="pc-num">07 · Strategy</div>
+            <div class="pc-title">Brand Identity & Voice Guidelines</div>
+            <div class="pc-tags"><span class="tag teal-bg" style="color:var(--teal)">Core Strategy</span><span class="entity-badge ent-all">All Brands</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Three distinct brand voices must be codified: Dr. Ihab = authoritative, academic, life-changing. Eye World = warm, reliable, family-trusted. Top Care = refined, luxury, discreet. Visual guidelines must differentiate the three while maintaining a parent brand connection. Currently no formal brand book exists.</p>
+        <div class="pc-status status-todo">⭕ Not formally documented</div>
+        <div class="pc-actions">
+          <span class="action-item">🎨 Create 3-brand visual guidelines</span>
+          <span class="action-item">✍️ Write tone-of-voice guide x3</span>
+          <span class="action-item">📐 Define visual differentiation rules</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="strategy" data-search="positioning value proposition USP differentiation">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon teal-bg">🎯</div>
+          <div>
+            <div class="pc-num">08 · Strategy</div>
+            <div class="pc-title">Positioning & Value Proposition</div>
+            <div class="pc-tags"><span class="tag teal-bg" style="color:var(--teal)">Core Strategy</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Core positioning statements exist in strategy doc. Dr. Ihab = "Doctor of Last Resort". Eye World = "Your Eyes in Safe Hands". Top Care = "VIP Medical Experience". These need to be stress-tested vs competitors, turned into headline-ready copy, and validated against the actual patient journey.</p>
+        <div class="pc-status status-partial">⚡ Defined — not yet tested or formalized as copy assets</div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="strategy" data-search="full funnel awareness consideration conversion retention TOFU MOFU BOFU">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon teal-bg">🔺</div>
+          <div>
+            <div class="pc-num">09 · Strategy</div>
+            <div class="pc-title">Full Funnel Architecture</div>
+            <div class="pc-tags"><span class="tag teal-bg" style="color:var(--teal)">Core Strategy</span><span class="tag amber-bg" style="color:var(--amber)">Revenue</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Currently the funnel is broken. Top (awareness): organic content + Demand Gen video are working. Middle (consideration): Tuesday Lives exist but aren't systematically tracked. Bottom (conversion): WhatsApp + booking, but zero conversion data reaches the marketing team. Retention: Gold Membership exists but is not marketed. Full funnel must be mapped and measured end-to-end.</p>
+        <div class="pc-status status-todo">⭕ Funnel exists operationally — not mapped or measured</div>
+        <div class="pc-actions">
+          <span class="action-item">🗺️ Map all touchpoints per brand</span>
+          <span class="action-item">📞 Fix reception → marketing feedback loop</span>
+          <span class="action-item">📊 Install conversion events</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="strategy" data-search="IMC integrated marketing communications omnichannel">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon teal-bg">🔗</div>
+          <div>
+            <div class="pc-num">10 · Strategy</div>
+            <div class="pc-title">IMC — Integrated Marketing Communications</div>
+            <div class="pc-tags"><span class="tag teal-bg" style="color:var(--teal)">Core Strategy</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Currently all channels operate in silos: organic FB content drives engagement, Google Ads drives to Facebook pages (not website), WhatsApp isn't connected to any CRM, and paid + organic have zero retargeting integration. IMC plan must coordinate Google → Website → WhatsApp → CRM → Follow-up as a single flow.</p>
+        <div class="pc-status status-todo">⭕ Critical gap — channels not integrated</div>
+        <div class="pc-actions">
+          <span class="action-item">🔗 Connect Google Ads → landing pages</span>
+          <span class="action-item">📲 Integrate WhatsApp with CRM</span>
+          <span class="action-item">🎯 Build retargeting audiences</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3: PLANNING -->
+    <div class="phase-pill amber-bg" style="color:var(--amber);margin-top:24px" data-phase-label="planning">Phase 3 — Planning & Structure</div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="planning" data-search="content strategy pillars clusters editorial">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon amber-bg">📝</div>
+          <div>
+            <div class="pc-num">11 · Planning</div>
+            <div class="pc-title">Content Strategy & Pillar Framework</div>
+            <div class="pc-tags"><span class="tag amber-bg" style="color:var(--amber)">Planning</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Three content pillars are defined (Technology as Hero 40%, Academic Authority 30%, Lifestyle Integration 30%). This is solid. Now needs to be broken down into sub-topics per brand per month, with clear content briefs for each pillar post. The "Tales from the Depths" series (cornea, lens, retina, optic nerve) is a strong anchor for Academic Authority pillar.</p>
+        <div class="pc-status status-partial">⚡ Pillars defined — execution briefs needed</div>
+        <div class="pc-actions">
+          <span class="action-item">📄 Write content briefs for each pillar</span>
+          <span class="action-item">🎬 Build "Tales from the Depths" series plan</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="planning" data-search="editorial calendar content calendar schedule posting">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon amber-bg">📅</div>
+          <div>
+            <div class="pc-num">12 · Planning</div>
+            <div class="pc-title">Editorial & Content Calendar</div>
+            <div class="pc-tags"><span class="tag amber-bg" style="color:var(--amber)">Planning</span><span class="tag" style="background:rgba(255,255,255,0.05);color:var(--muted)">Recurring</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Weekly rhythm is defined (Mon: Education, Tue: Live, Wed: Case Study, Thu: Top Care, Fri: BTS, Sat: Paid Boost, Sun: Testimonial). The 2026 awareness calendar is partially mapped (World Glaucoma Day, World Sight Day, Movember etc.). Needs to be turned into a live monthly calendar shared with the content team.</p>
+        <div class="pc-status status-partial">⚡ Rhythm defined — live calendar not built</div>
+        <div class="pc-actions">
+          <span class="action-item">📆 Build April 2026 calendar first</span>
+          <span class="action-item">🗓️ Map full 2026 awareness days</span>
+          <span class="action-item">🔄 Set up calendar sharing system</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="planning" data-search="SEO keyword research technical local search">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon amber-bg">🔎</div>
+          <div>
+            <div class="pc-num">13 · Planning</div>
+            <div class="pc-title">SEO Strategy (Technical + Local + Content)</div>
+            <div class="pc-tags"><span class="tag amber-bg" style="color:var(--amber)">Planning</span><span class="tag teal-bg" style="color:var(--teal)">Long-term</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Currently Google Search campaigns are fully paused — meaning organic search is the only way Eye World gets found on Google. Local SEO for Dokki/Cairo is critical. Priority keywords: "دكتور شبكية القاهرة", "مستشفى عيون مصر", "ليزك في مصر", "best retina doctor Egypt". Google Business Profile optimization should be the first 30-day SEO action.</p>
+        <div class="pc-status status-todo">⭕ No active SEO strategy</div>
+        <div class="pc-actions">
+          <span class="action-item">📍 Optimize Google Business Profiles x3</span>
+          <span class="action-item">🔑 Keyword research in Arabic + English</span>
+          <span class="action-item">⚙️ Technical site audit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="planning" data-search="paid media plan budget allocation Google Facebook ads">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon amber-bg">💰</div>
+          <div>
+            <div class="pc-num">14 · Planning</div>
+            <div class="pc-title">Paid Media Plan & Budget Allocation</div>
+            <div class="pc-tags"><span class="tag amber-bg" style="color:var(--amber)">Planning</span><span class="tag coral-bg" style="color:var(--coral)">Paid</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Current spend: EGP 7,175 on Google (Dec–Mar) + EGP 3,842 on Meta Ads (30 days). Both accounts severely under-leveraged. Google has 1 active campaign out of 25. Meta has tiny spend with strong 5.08% CTR. Recommended: Reactivate Google Search for high-intent terms, set dedicated Top Care budget, build Saudi/Gulf targeting campaign.</p>
+        <div class="pc-status status-todo">⭕ No formal budget split plan exists</div>
+        <div class="pc-actions">
+          <span class="action-item">💸 Define monthly budget per brand</span>
+          <span class="action-item">🔁 Reactivate Google Search campaigns</span>
+          <span class="action-item">🇸🇦 Build Gulf targeting campaign</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="planning" data-search="campaign architecture brief launch promotional">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon amber-bg">🚀</div>
+          <div>
+            <div class="pc-num">15 · Planning</div>
+            <div class="pc-title">Campaign Architecture & Briefs</div>
+            <div class="pc-tags"><span class="tag amber-bg" style="color:var(--amber)">Planning</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Three flagship campaigns are defined: Executive Package (men's grooming), Bridal Package (women's elite glow), Family Package. Plus Tuesday Live as a conversion engine. Each needs a formal brief: objective, audience, message, formats, channels, timeline, budget, success metric.</p>
+        <div class="pc-status status-partial">⚡ Campaign concepts defined — formal briefs not written</div>
+        <div class="pc-actions">
+          <span class="action-item">📋 Write campaign brief: Executive Package</span>
+          <span class="action-item">📋 Write campaign brief: Bridal Package</span>
+          <span class="action-item">📋 Write campaign brief: Tuesday Live</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="planning" data-search="CRM WhatsApp email messaging automation follow-up">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon amber-bg">📧</div>
+          <div>
+            <div class="pc-num">16 · Planning</div>
+            <div class="pc-title">CRM, WhatsApp & Messaging Sequences</div>
+            <div class="pc-tags"><span class="tag amber-bg" style="color:var(--amber)">Planning</span><span class="tag teal-bg" style="color:var(--teal)">Retention</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>WhatsApp is the primary conversion channel (separate links for complex cases vs. cosmetic/LASIK already exist — good). But there's no CRM integration, no follow-up sequence, and no record of where patients came from. Critical fix: install source tagging in WhatsApp, connect to CRM, build 3-message follow-up sequence.</p>
+        <div class="pc-status status-todo">⭕ WhatsApp exists but not systematized</div>
+        <div class="pc-actions">
+          <span class="action-item">🏷️ Add UTM/source tagging to WhatsApp links</span>
+          <span class="action-item">📊 Choose and set up CRM</span>
+          <span class="action-item">📩 Build follow-up sequences</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4: EXECUTION -->
+    <div class="phase-pill coral-bg" style="color:var(--coral);margin-top:24px" data-phase-label="execution">Phase 4 — Execution Systems</div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="execution" data-search="social media management Instagram Facebook TikTok community">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon coral-bg">📱</div>
+          <div>
+            <div class="pc-num">17 · Execution</div>
+            <div class="pc-title">Social Media Management System</div>
+            <div class="pc-tags"><span class="tag coral-bg" style="color:var(--coral)">Execution</span><span class="tag" style="background:rgba(255,255,255,0.05);color:var(--muted)">Ongoing</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Eye World Hospital has strong organic performance (6.46% ER) but Dr. Ihab's engagement is inconsistent — one viral video does not equal a system. Top Care needs full activation. Need: content SOP, approval chain, scheduling tool (Buffer/Later), community management guidelines with escalation protocols for medical questions.</p>
+        <div class="pc-status status-partial">⚡ Active but no formal SOP or approval chain</div>
+        <div class="pc-actions">
+          <span class="action-item">📋 Write social media SOP</span>
+          <span class="action-item">🛠️ Set up scheduling tool</span>
+          <span class="action-item">💬 Build response templates</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="execution" data-search="website strategy UX landing page conversion CRO">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon coral-bg">🌐</div>
+          <div>
+            <div class="pc-num">18 · Execution</div>
+            <div class="pc-title">Website Strategy & CRO Plan</div>
+            <div class="pc-tags"><span class="tag coral-bg" style="color:var(--coral)">Execution</span><span class="tag amber-bg" style="color:var(--amber)">Revenue</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Google Ads campaigns currently point to Facebook pages, not the website. This is a major CRO failure — paid traffic should land on dedicated pages. Three landing pages are planned (Dr. Ihab, Eye World, Top Care). These must be built with clear CTAs, click-to-WhatsApp, and conversion tracking installed before scaling any paid budget.</p>
+        <div class="pc-status status-todo">⭕ Landing pages not built — critical blocker for ads</div>
+        <div class="pc-actions">
+          <span class="action-item">🔨 Build Dr. Ihab landing page</span>
+          <span class="action-item">🔨 Build Eye World landing page</span>
+          <span class="action-item">🔨 Build Top Care landing page</span>
+          <span class="action-item">📊 Install GA4 + conversion events</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="execution" data-search="Google Business Profile GBP local maps review GMB">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon coral-bg">📍</div>
+          <div>
+            <div class="pc-num">19 · Execution</div>
+            <div class="pc-title">Google Business Profile Strategy</div>
+            <div class="pc-tags"><span class="tag coral-bg" style="color:var(--coral)">Execution</span><span class="tag teal-bg" style="color:var(--teal)">Local</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>For a hospital in Dokki with zero Search campaign activity, Google Business Profile is the most important free channel right now. Patients searching "ophthalmologist near me" or "مستشفى عيون الدقي" must find Eye World in the map pack. Need: complete profile for Eye World + Dr. Ihab + Top Care, weekly photo updates, Google Posts, and active review management.</p>
+        <div class="pc-status status-todo">⭕ GBP status unknown — needs immediate audit</div>
+        <div class="pc-actions">
+          <span class="action-item">📍 Verify & optimize 3 GBP listings</span>
+          <span class="action-item">⭐ Build review request system</span>
+          <span class="action-item">📸 Upload professional photo sets</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="execution" data-search="creative production photography videography reels content">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon coral-bg">🎬</div>
+          <div>
+            <div class="pc-num">20 · Execution</div>
+            <div class="pc-title">Creative Production System</div>
+            <div class="pc-tags"><span class="tag coral-bg" style="color:var(--coral)">Execution</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>The viral Dr. Ihab video (108K views in 5 days) proves that quality video content has explosive potential. The Tuesday Live system (pre-tease + live + 8-10 repurposed reels) is smart. Need: monthly production shoot schedule, dedicated shooting days for Top Care VIP content, equipment standards, and a post-production pipeline per brand.</p>
+        <div class="pc-status status-partial">⚡ Content being produced — no formal pipeline</div>
+        <div class="pc-actions">
+          <span class="action-item">🎥 Monthly shoot schedule</span>
+          <span class="action-item">🏷️ Top Care dedicated visual style guide</span>
+          <span class="action-item">✂️ Post-production repurposing SOP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 5: MEASUREMENT -->
+    <div class="phase-pill purple-bg" style="color:var(--purple);margin-top:24px" data-phase-label="measurement">Phase 5 — Measurement & Reporting</div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="measurement" data-search="analytics GA4 tracking conversion measurement">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon purple-bg">📊</div>
+          <div>
+            <div class="pc-num">21 · Measurement</div>
+            <div class="pc-title">Analytics & Conversion Tracking Setup</div>
+            <div class="pc-tags"><span class="tag purple-bg" style="color:var(--purple)">Measurement</span><span class="tag coral-bg" style="color:var(--coral)">Urgent</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p><strong>Critical issue:</strong> Zero conversions recorded across all Google Ads campaigns. This is because patients arrive at reception, pay, and leave with no source attribution. Marketing team gets no feedback. Must install: GA4 on website, Google Ads conversion tracking, WhatsApp click-tracking, and a simple "how did you hear about us?" intake at reception feeding a weekly report to marketing.</p>
+        <div class="pc-status status-todo">⭕ Zero tracking in place — highest priority fix</div>
+        <div class="pc-actions">
+          <span class="action-item">🔴 URGENT: Install GA4 + conversion events</span>
+          <span class="action-item">📞 Add source question to reception intake</span>
+          <span class="action-item">📊 Build weekly marketing report from reception</span>
+          <span class="action-item">🔗 Google Ads conversion import</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="measurement" data-search="KPI dashboard reporting monthly weekly">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon purple-bg">📈</div>
+          <div>
+            <div class="pc-num">22 · Measurement</div>
+            <div class="pc-title">KPI Dashboard & Reporting Cadence</div>
+            <div class="pc-tags"><span class="tag purple-bg" style="color:var(--purple)">Measurement</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>This command center is the first version of this dashboard. Need to build a Looker Studio dashboard connecting Facebook Insights, Google Ads, and reception data. Weekly snapshot report (every Monday) + monthly deep-dive report. KPIs to track: ER per page, reach, ad spend efficiency, WhatsApp inquiries, new appointments from marketing.</p>
+        <div class="pc-status status-active">🟡 In progress — this document is step one</div>
+        <div class="pc-actions">
+          <span class="action-item">📊 Build Looker Studio dashboard</span>
+          <span class="action-item">📅 Set Monday weekly report habit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="measurement" data-search="A/B testing creative testing optimization ad testing">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon purple-bg">🧪</div>
+          <div>
+            <div class="pc-num">23 · Measurement</div>
+            <div class="pc-title">A/B Testing Framework</div>
+            <div class="pc-tags"><span class="tag purple-bg" style="color:var(--purple)">Measurement</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>The Meta campaign "دنيا العيون 2026" has a 6.83% CTR vs "حتى لو في عز الصيام" at 6.27%. This is the beginning of creative testing. Need a formal A/B testing calendar: test one variable at a time (headline vs headline, video vs static, Arabic vs English), run for minimum 2 weeks, document results.</p>
+        <div class="pc-status status-todo">⭕ Ad hoc testing — no formal framework</div>
+      </div>
+    </div>
+
+    <!-- PHASE 6: ADVANCED -->
+    <div class="phase-pill green-bg" style="color:var(--green);margin-top:24px" data-phase-label="advanced">Phase 6 — Advanced Growth</div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="advanced" data-search="influencer marketing medical influencer doctor KOL">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon green-bg">🤝</div>
+          <div>
+            <div class="pc-num">24 · Advanced</div>
+            <div class="pc-title">Influencer & Referral Partner Strategy</div>
+            <div class="pc-tags"><span class="tag green-bg" style="color:var(--green)">Advanced</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>For Top Care: beauty and lifestyle micro-influencers (Class A Cairo women). For Dr. Ihab: referral program targeting other doctors and optometrists. For Eye World: family health bloggers. Key: only post-procedure testimonial content (compliant with EDA). Build a formal referral fee structure for doctor referrals.</p>
+        <div class="pc-status status-todo">⭕ Not yet initiated</div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="advanced" data-search="medical tourism Gulf Saudi GCC international patients">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon green-bg">✈️</div>
+          <div>
+            <div class="pc-num">25 · Advanced</div>
+            <div class="pc-title">Medical Tourism Strategy (GCC)</div>
+            <div class="pc-tags"><span class="tag green-bg" style="color:var(--green)">Advanced</span><span class="tag amber-bg" style="color:var(--amber)">Revenue</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>Google Ads already showing KSA (58 clicks) and Kuwait (28 clicks) traffic — this is organic demand without targeted campaigns. A dedicated Gulf campaign with MOH-compliant creative, Arabic copy emphasizing Dr. Ihab's regional authority (MEACO VP), bundled travel-friendly packages, and a Gulf-specific WhatsApp line could be very high value. Libya at 25.8% CTR is also worth exploring.</p>
+        <div class="pc-status status-todo">⭕ Potential identified — no dedicated strategy</div>
+        <div class="pc-actions">
+          <span class="action-item">🇸🇦 Build MOH-compliant Gulf campaign</span>
+          <span class="action-item">📦 Package retina surgery + accommodation</span>
+          <span class="action-item">📞 Dedicated Gulf WhatsApp line</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="advanced" data-search="reputation management reviews Google Facebook online reputation">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon green-bg">⭐</div>
+          <div>
+            <div class="pc-num">26 · Advanced</div>
+            <div class="pc-title">Online Reputation Management</div>
+            <div class="pc-tags"><span class="tag green-bg" style="color:var(--green)">Advanced</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>For a hospital, reviews are not optional — they are a conversion lever. Build a post-visit review request system via WhatsApp (send link 48 hours after appointment). Target 50+ new Google reviews per month. Establish crisis response protocol for any negative reviews. Monitor brand mentions across social.</p>
+        <div class="pc-status status-todo">⭕ No active review strategy</div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="advanced" data-search="seasonal campaign Ramadan holidays events awareness calendar">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon green-bg">🗓️</div>
+          <div>
+            <div class="pc-num">27 · Advanced</div>
+            <div class="pc-title">Seasonal & Health Awareness Calendar</div>
+            <div class="pc-tags"><span class="tag green-bg" style="color:var(--green)">Advanced</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p>2026 key moments: World Glaucoma Day (March), Ramadan (already active — "حتى لو في عز الصيام" campaign), World Sight Day (October), Oral Health Month, Movember (men's grooming + eye strain). Each moment needs a campaign brief ready 4 weeks in advance.</p>
+        <div class="pc-status status-partial">⚡ Calendar exists — campaign briefs not prepared in advance</div>
+      </div>
+    </div>
+
+    <div class="phase-card" onclick="togglePlanCard(this)" data-phase="advanced" data-search="growth scaling roadmap 6 month 12 month expansion">
+      <div class="pc-top">
+        <div class="pc-left">
+          <div class="pc-icon green-bg">📈</div>
+          <div>
+            <div class="pc-num">28 · Advanced</div>
+            <div class="pc-title">90-Day Growth Roadmap</div>
+            <div class="pc-tags"><span class="tag green-bg" style="color:var(--green)">Advanced</span><span class="tag amber-bg" style="color:var(--amber)">Revenue</span></div>
+          </div>
+        </div>
+        <div class="pc-arrow">›</div>
+      </div>
+      <div class="pc-body">
+        <p><strong>Month 1 (Foundation):</strong> Fix conversion tracking, reactivate Google Search, optimize GBPs, build landing pages, install reception source-tracking. <strong>Month 2 (Activation):</strong> Launch Top Care content strategy, Gulf campaign, Tuesday Live system, WhatsApp CRM integration. <strong>Month 3 (Scale):</strong> A/B test ads, launch influencer pilot, build Looker Studio dashboard, review and reallocate budget based on data.</p>
+        <div class="pc-status status-active">🟡 In planning — this document enables it</div>
+      </div>
+    </div>
+
+  </div><!-- end plan cards -->
+</div><!-- end plan tab -->
+
+
+<!-- ═══════════ ISSUES TAB ═══════════ -->
+<div id="tab-issues" class="tab-panel">
+  <div class="section-title">Critical Issues & Fix Tracker</div>
+  <div class="section-sub">All logged problems from the Facebook audit + Google Ads workbook — prioritized by impact</div>
+
+  <div class="note-box note-red" style="margin-bottom:24px">
+    <p><span class="note-icon">🚨</span><strong>4 Critical issues require action before any budget increase.</strong> Spending more on ads right now means more invisible results. Fix the foundation first.</p>
+  </div>
+
+  <div class="panel">
+    <h3>🔴 Critical — Fix Immediately</h3>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">No conversion tracking anywhere in the account</div>
+        <div class="task-meta">Source: Google Ads workbook — 0 conversions recorded across all campaigns, all time</div>
+        <div style="margin-top:8px">
+          <span class="entity-badge ent-all">All Brands</span>
+          <div class="note-box note-red" style="margin-top:8px">
+            <p><strong>Fix:</strong> (1) Install GA4 on website. (2) Create conversion events: WhatsApp click, phone call click, form submit. (3) Import to Google Ads. (4) Add "How did you find us?" to reception intake form — weekly report to marketing team.</p>
+          </div>
+        </div>
+      </div>
+      <span class="task-priority pri-high">URGENT</span>
+    </div>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">Reception team communicates zero data to marketing</div>
+        <div class="task-meta">Patients arrive, pay, and leave with no source tracking. Marketing has no feedback loop.</div>
+        <div style="margin-top:8px">
+          <span class="entity-badge ent-all">All Brands</span>
+          <div class="note-box note-red" style="margin-top:8px">
+            <p><strong>Fix:</strong> Create a simple "How did you hear about us?" dropdown in the patient registration system or paper form. Categories: Google Search / Facebook / Instagram / TikTok / YouTube / Doctor Referral / Friend / Walk-in. Results compiled by reception manager weekly and sent to marketing team every Sunday.</p>
+          </div>
+        </div>
+      </div>
+      <span class="task-priority pri-high">URGENT</span>
+    </div>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">17 out of 25 Google Ads campaigns are paused — Search is completely dead</div>
+        <div class="task-meta">Source: Google Ads Campaign Performance tab. 100% of results from 1 Demand Gen video campaign.</div>
+        <div style="margin-top:8px">
+          <span class="entity-badge ent-ihab">Dr. Ihab</span>
+          <span class="entity-badge ent-eyeworld">Eye World</span>
+          <div class="note-box note-red" style="margin-top:8px">
+            <p><strong>Fix:</strong> Before reactivating paused campaigns, audit each one — many appear outdated (2022–2023 campaigns). Priority to reactivate: (1) Dr. Ihab search brand terms. (2) LASIK/retina high-intent keywords. (3) Build new Top Care search campaign. Do NOT reactivate old campaigns blindly — rebuild from keyword research.</p>
+          </div>
+        </div>
+      </div>
+      <span class="task-priority pri-high">URGENT</span>
+    </div>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">Google Ads sending traffic to Facebook pages, not website or landing pages</div>
+        <div class="task-meta">Source: Ad Performance tab — final URLs point to facebook.com, not eyeworldhospital.com</div>
+        <div style="margin-top:8px">
+          <span class="entity-badge ent-all">All Brands</span>
+          <div class="note-box note-red" style="margin-top:8px">
+            <p><strong>Fix:</strong> Build 3 dedicated landing pages on the website before scaling any Google spend. Each page: hero + trust proof + services + doctor credentials + WhatsApp CTA + conversion tracking. This is the single highest-impact structural change.</p>
+          </div>
+        </div>
+      </div>
+      <span class="task-priority pri-high">URGENT</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🟡 High Priority — Fix Within 30 Days</h3>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">Top Care virtually invisible — 2,040 followers, 1.13% ER, 18 engagements in 30 days</div>
+        <div class="task-meta">Source: Facebook audit. Top Care is a premium VIP product with near-zero digital presence.</div>
+        <div style="margin-top:8px"><span class="entity-badge ent-topcare">Top Care</span></div>
+        <div class="note-box" style="margin-top:8px">
+          <p><strong>Fix:</strong> Dedicate Thursday posts exclusively to Top Care (as planned). Produce one high-quality VIP visual reel per week. Run a small dedicated paid campaign (EGP 3,000/month) targeting high-income Cairo women aged 28–50. Cross-promote from Eye World page.</p>
+        </div>
+      </div>
+      <span class="task-priority pri-med">HIGH</span>
+    </div>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">Algeria is the #1 click source — this is likely unintentional</div>
+        <div class="task-meta">Source: Geographic breakdown tab. 3,305 Algeria clicks vs 3,016 Egypt. Eye World is an Egyptian hospital.</div>
+        <div style="margin-top:8px"><span class="entity-badge ent-ihab">Dr. Ihab</span></div>
+        <div class="note-box" style="margin-top:8px">
+          <p><strong>Fix:</strong> Review geo-targeting settings on the active Demand Gen campaign. If Algeria is unintentional, restrict to Egypt + Gulf + Libya/Tunisia where medical tourism intent exists. If intentional, investigate whether Algerian patients are actually converting (currently zero tracking makes this impossible to know).</p>
+        </div>
+      </div>
+      <span class="task-priority pri-med">HIGH</span>
+    </div>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">Dr. Ihab page has 3.05% ER vs Eye World's 6.46% despite generating more views</div>
+        <div class="task-meta">Source: Facebook audit. High video views but low interaction — passive consumption pattern.</div>
+        <div style="margin-top:8px"><span class="entity-badge ent-ihab">Dr. Ihab</span></div>
+        <div class="note-box" style="margin-top:8px">
+          <p><strong>Fix:</strong> Add engagement triggers to Dr. Ihab video content: questions at the end ("Have you had your retina checked this year?"), poll stickers, CTAs to comment with their city. Repurpose Eye World's high-engagement content types to the Dr. Ihab page.</p>
+        </div>
+      </div>
+      <span class="task-priority pri-med">HIGH</span>
+    </div>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">Noor Foundation page is dormant and losing followers</div>
+        <div class="task-meta">Source: Facebook audit. -2 followers, 6 media views, 0 engagements in 30 days.</div>
+        <div style="margin-top:8px"><span class="entity-badge ent-all">Decision Required</span></div>
+        <div class="note-box" style="margin-top:8px">
+          <p><strong>Decision needed:</strong> Option A — Archive/Sunset and redirect to active pages. Option B — Reactivate as the CSR/charity arm of the brand (community goodwill, PR value, tax implications). If Option B, assign one post/week minimum and link to a dedicated charitable activity.</p>
+        </div>
+      </div>
+      <span class="task-priority pri-med">DECIDE</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🔵 Monitor — Track & Optimize</h3>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">February 2026 was the best Google Ads month — understand why and replicate</div>
+        <div class="task-meta">Feb: 3,767 clicks, 20.24% CTR, EGP 0.47 CPC — best in all metrics vs Dec and Jan</div>
+        <div style="margin-top:8px"><span class="entity-badge ent-all">All Brands</span></div>
+      </div>
+      <span class="task-priority pri-info">ANALYZE</span>
+    </div>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1">
+        <div class="task-title">Organic reach (439K) outperforming paid impressions (352K) — maintain this advantage</div>
+        <div class="task-meta">Facebook audit. Organic is 24.6% stronger than paid — a rare and valuable position.</div>
+        <div style="margin-top:8px"><span class="entity-badge ent-eyeworld">Eye World</span></div>
+      </div>
+      <span class="task-priority pri-info">MAINTAIN</span>
+    </div>
+
+  </div>
+</div><!-- end issues -->
+
+
+<!-- ═══════════ KPI TRACKER ═══════════ -->
+<div id="tab-kpis" class="tab-panel">
+  <div class="section-title">KPI Tracker</div>
+  <div class="section-sub">90-day targets from the strategy document — tracked monthly</div>
+
+  <div class="note-box note-blue" style="margin-bottom:24px">
+    <p><span class="note-icon">📌</span><strong>Baseline period:</strong> December 2025 – March 15, 2026. Update columns monthly as new data comes in. Conversion KPIs will show 0 until tracking is installed.</p>
+  </div>
+
+  <div class="panel">
+    <h3>📣 Organic Social KPIs</h3>
+    <div class="track-header"><div>Metric</div><div>Baseline</div><div>Target</div><div>Current</div><div>Status</div></div>
+    <div class="track-row"><div>Eye World FB Followers</div><div class="track-val">184,554</div><div class="track-target">+50% reach</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">Measuring</span></div></div>
+    <div class="track-row"><div>Eye World Engagement Rate</div><div class="track-val">6.46%</div><div class="track-target">Maintain 6%+</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">Measuring</span></div></div>
+    <div class="track-row"><div>Dr. Ihab Engagement Rate</div><div class="track-val">3.05%</div><div class="track-target">5%+</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-red">Below Target</span></div></div>
+    <div class="track-row"><div>Top Care FB Followers</div><div class="track-val">2,040</div><div class="track-target">10,000</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-red">Critical</span></div></div>
+    <div class="track-row"><div>Network Follower Growth (30d)</div><div class="track-val">+220</div><div class="track-target">+2,000/mo</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-red">Far Below</span></div></div>
+    <div class="track-row"><div>Tuesday Live appointments</div><div class="track-val">Unknown</div><div class="track-target">Track monthly</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">No Data</span></div></div>
+  </div>
+
+  <div class="panel">
+    <h3>🎯 Paid Ads KPIs</h3>
+    <div class="track-header"><div>Metric</div><div>Baseline</div><div>Target</div><div>Current</div><div>Status</div></div>
+    <div class="track-row"><div>Google CTR</div><div class="track-val">15.53%</div><div class="track-target">15%+</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-green">Strong</span></div></div>
+    <div class="track-row"><div>Google Avg CPC</div><div class="track-val">EGP 0.86</div><div class="track-target">&lt; EGP 1.50</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-green">Excellent</span></div></div>
+    <div class="track-row"><div>Active Google Campaigns</div><div class="track-val">1</div><div class="track-target">6+</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-red">Critical</span></div></div>
+    <div class="track-row"><div>Meta Ads CTR</div><div class="track-val">5.08%</div><div class="track-target">5%+</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-green">Good</span></div></div>
+    <div class="track-row"><div>Meta CPC</div><div class="track-val">EGP 0.21</div><div class="track-target">&lt; EGP 0.50</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-green">Excellent</span></div></div>
+    <div class="track-row"><div>Conversions tracked</div><div class="track-val">0</div><div class="track-target">100+/mo</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-red">Not Installed</span></div></div>
+    <div class="track-row"><div>Cost per Lead (target)</div><div class="track-val">Unknown</div><div class="track-target">EGP &lt;150</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">No Data</span></div></div>
+  </div>
+
+  <div class="panel">
+    <h3>🏥 Business KPIs (requires reception data)</h3>
+    <div class="note-box note-red" style="margin-bottom:14px">
+      <p><span class="note-icon">⚠️</span>These KPIs cannot be measured until the reception → marketing feedback loop is installed. This is Priority #1.</p>
+    </div>
+    <div class="track-header"><div>Metric</div><div>Baseline</div><div>Target</div><div>Current</div><div>Status</div></div>
+    <div class="track-row"><div>New patients from digital (monthly)</div><div class="track-val">Unknown</div><div class="track-target">200–300</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">No Data</span></div></div>
+    <div class="track-row"><div>Market share growth</div><div class="track-val">Baseline</div><div class="track-target">+15%</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">No Data</span></div></div>
+    <div class="track-row"><div>Top Care bookings (monthly)</div><div class="track-val">Unknown</div><div class="track-target">+40%</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">No Data</span></div></div>
+    <div class="track-row"><div>LASIK/tech inquiries</div><div class="track-val">Unknown</div><div class="track-target">+40%</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">No Data</span></div></div>
+    <div class="track-row"><div>Gulf/medical tourism patients</div><div class="track-val">Unknown</div><div class="track-target">Track monthly</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">No Data</span></div></div>
+    <div class="track-row"><div>VIP parking satisfaction</div><div class="track-val">Unknown</div><div class="track-target">95%</div><div class="track-val" style="color:var(--muted)">—</div><div><span class="status-pill sp-amber">No Data</span></div></div>
+  </div>
+</div><!-- end kpis -->
+
+
+<!-- ═══════════ CHANNELS TAB ═══════════ -->
+<div id="tab-channels" class="tab-panel">
+  <div class="section-title">Channel Health Monitor</div>
+  <div class="section-sub">Status of every digital channel across the three brands</div>
+
+  <div class="panel">
+    <h3><span class="entity-badge ent-eyeworld" style="font-size:13px">Eye World Hospital</span> — Channels</h3>
+    <div class="channel-row">
+      <div class="channel-icon">📘</div>
+      <div class="channel-info"><div class="channel-name">Facebook Page</div><div class="channel-desc">184,554 followers · 6.46% ER · 66.4% of network engagement</div></div>
+      <div class="channel-status"><span class="status-pill sp-green">Healthy</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">📸</div>
+      <div class="channel-info"><div class="channel-name">Instagram</div><div class="channel-desc">Status unknown — not yet audited</div></div>
+      <div class="channel-status"><span class="status-pill sp-amber">Audit Needed</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">🌐</div>
+      <div class="channel-info"><div class="channel-name">Website (eyeworldhospital.com)</div><div class="channel-desc">Exists — no GA4, no landing pages, Google Ads traffic going to Facebook instead</div></div>
+      <div class="channel-status"><span class="status-pill sp-red">Critical</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">📍</div>
+      <div class="channel-info"><div class="channel-name">Google Business Profile</div><div class="channel-desc">Status unknown — needs immediate audit and optimization</div></div>
+      <div class="channel-status"><span class="status-pill sp-amber">Audit Needed</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">💬</div>
+      <div class="channel-info"><div class="channel-name">WhatsApp (01010505594 / 01020524289)</div><div class="channel-desc">Primary conversion channel — no CRM, no source tracking</div></div>
+      <div class="channel-status"><span class="status-pill sp-amber">Unsystematized</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="entity-badge ent-ihab" style="font-size:13px">Dr. Ihab</span> — Channels</h3>
+    <div class="channel-row">
+      <div class="channel-icon">📘</div>
+      <div class="channel-info"><div class="channel-name">Facebook Page (الدكتور ايهاب سعد عثمان)</div><div class="channel-desc">76,227 followers · 97.9% of network video views · Viral spike 108K views (Feb 27)</div></div>
+      <div class="channel-status"><span class="status-pill sp-green">Good Reach</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">▶️</div>
+      <div class="channel-info"><div class="channel-name">YouTube Channel</div><div class="channel-desc">Exists — videos referenced in Google Ads. No dedicated audit done.</div></div>
+      <div class="channel-status"><span class="status-pill sp-amber">Audit Needed</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">💼</div>
+      <div class="channel-info"><div class="channel-name">LinkedIn (Personal Brand)</div><div class="channel-desc">Not currently active — high potential for medical tourism + referral network</div></div>
+      <div class="channel-status"><span class="status-pill sp-amber">Not Active</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">🎯</div>
+      <div class="channel-info"><div class="channel-name">Google Ads (Dr. Ihab campaigns)</div><div class="channel-desc">Brand search + retina campaigns — all paused. "dr.ihab calls 150" enabled but 0 activity.</div></div>
+      <div class="channel-status"><span class="status-pill sp-red">All Paused</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="entity-badge ent-topcare" style="font-size:13px">Top Care</span> — Channels</h3>
+    <div class="channel-row">
+      <div class="channel-icon">📘</div>
+      <div class="channel-info"><div class="channel-name">Facebook Page (TOP CARE Clinics)</div><div class="channel-desc">2,040 followers · 18 total engagements in 30 days · GAHAR 2024 accredited — not showcased</div></div>
+      <div class="channel-status"><span class="status-pill sp-red">Dormant</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">📸</div>
+      <div class="channel-info"><div class="channel-name">Instagram (Top Care)</div><div class="channel-desc">Status unknown — luxury VIP brand needs premium visual Instagram presence</div></div>
+      <div class="channel-status"><span class="status-pill sp-amber">Audit Needed</span></div>
+    </div>
+    <div class="channel-row">
+      <div class="channel-icon">🎯</div>
+      <div class="channel-info"><div class="channel-name">Paid Ads (Top Care)</div><div class="channel-desc">No dedicated Top Care campaigns running on any platform</div></div>
+      <div class="channel-status"><span class="status-pill sp-red">None Running</span></div>
+    </div>
+  </div>
+</div><!-- end channels -->
+
+
+<!-- ═══════════ ACTION LOG TAB ═══════════ -->
+<div id="tab-actions" class="tab-panel">
+  <div class="section-title">Action Log & 90-Day Roadmap</div>
+  <div class="section-sub">Prioritized tasks by month — check off items as completed</div>
+
+  <div class="panel">
+    <h3>🔴 Month 1 — Foundation (March–April 2026)</h3>
+    <p style="margin-bottom:14px">Fix the broken infrastructure before spending another EGP on ads.</p>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Install GA4 on website + configure conversion events (WhatsApp click, call click, form)</div><div class="task-meta">Owner: Web Developer · Due: Week 1</div></div>
+      <span class="task-priority pri-high">W1</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Add source tracking question to reception intake ("How did you find us?")</div><div class="task-meta">Owner: Hospital Manager + Marketing · Due: Week 1</div></div>
+      <span class="task-priority pri-high">W1</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Audit & optimize Google Business Profiles for Eye World, Dr. Ihab, Top Care</div><div class="task-meta">Owner: SEO Manager · Due: Week 1</div></div>
+      <span class="task-priority pri-high">W1</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Build Eye World Hospital dedicated landing page (services + WhatsApp CTA + tracking)</div><div class="task-meta">Owner: Web Developer + Designer · Due: Week 2</div></div>
+      <span class="task-priority pri-high">W2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Build Dr. Ihab landing page (authority-focused + complex case CTA)</div><div class="task-meta">Owner: Web Developer + Designer · Due: Week 2</div></div>
+      <span class="task-priority pri-high">W2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Fix Google Ads destination URLs — point to website landing pages, not Facebook</div><div class="task-meta">Owner: Google Ads Manager · Due: Week 2 (after landing pages)</div></div>
+      <span class="task-priority pri-high">W2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Reactivate Google Search — Dr. Ihab brand terms + LASIK + retina keywords</div><div class="task-meta">Owner: Google Ads Manager · Due: Week 3</div></div>
+      <span class="task-priority pri-med">W3</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Investigate Algeria traffic — review geo-targeting on Demand Gen campaign</div><div class="task-meta">Owner: Google Ads Manager · Due: Week 1</div></div>
+      <span class="task-priority pri-med">W1</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Build April 2026 content calendar across all 3 brands</div><div class="task-meta">Owner: Content Manager · Due: March 25</div></div>
+      <span class="task-priority pri-med">W1</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Conduct competitor analysis — 5 top ophthalmology competitors in Egypt</div><div class="task-meta">Owner: Strategist · Due: Week 2</div></div>
+      <span class="task-priority pri-med">W2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Decision: Archive or reactivate Noor Foundation page</div><div class="task-meta">Owner: Client + Strategist · Due: Week 1</div></div>
+      <span class="task-priority pri-low">DECIDE</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🟡 Month 2 — Activation (April–May 2026)</h3>
+    <p style="margin-bottom:14px">With tracking live, launch new channels and campaigns.</p>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Launch Top Care dedicated content campaign (Thursday posts + paid boosting)</div><div class="task-meta">Owner: Content + Paid Ads · Due: April 1</div></div>
+      <span class="task-priority pri-high">M2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Build Top Care landing page + launch paid campaign (EGP 3,000/month budget)</div><div class="task-meta">Owner: Web Dev + Paid Ads · Due: April 7</div></div>
+      <span class="task-priority pri-high">M2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Connect WhatsApp to CRM — install source tagging on all WhatsApp links</div><div class="task-meta">Owner: Marketing Automation Dev · Due: April 14</div></div>
+      <span class="task-priority pri-high">M2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Build Gulf-targeted campaign (MOH-compliant) for KSA/Kuwait/Libya</div><div class="task-meta">Owner: Paid Ads + Legal · Due: April 21</div></div>
+      <span class="task-priority pri-med">M2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Formalize Tuesday Live system — pre-tease, moderator brief, post-live repurposing SOP</div><div class="task-meta">Owner: Content Manager · Due: April 1</div></div>
+      <span class="task-priority pri-med">M2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Launch "Tales from the Depths" content series — Episode 1: The Cornea</div><div class="task-meta">Owner: Content + Creative · Due: April 15</div></div>
+      <span class="task-priority pri-med">M2</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Write formal brand voice guide for each of the 3 brands</div><div class="task-meta">Owner: Copywriter + Strategist · Due: April 30</div></div>
+      <span class="task-priority pri-low">M2</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🟢 Month 3 — Scale & Optimize (May–June 2026)</h3>
+    <p style="margin-bottom:14px">Use the first 60 days of data to make informed scaling decisions.</p>
+
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">First full KPI review — present 60-day data report to client</div><div class="task-meta">Owner: Analyst + Account Director · Due: June 1</div></div>
+      <span class="task-priority pri-high">M3</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Build Looker Studio dashboard — connecting Facebook + Google + Reception data</div><div class="task-meta">Owner: Analytics · Due: May 15</div></div>
+      <span class="task-priority pri-high">M3</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Launch influencer pilot — 3 micro-influencers for Top Care (beauty/lifestyle Cairo)</div><div class="task-meta">Owner: Influencer Manager · Due: May 1</div></div>
+      <span class="task-priority pri-med">M3</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Start A/B testing calendar — one creative test per week across Meta campaigns</div><div class="task-meta">Owner: Paid Ads Manager · Due: May 1</div></div>
+      <span class="task-priority pri-med">M3</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Reallocate budget based on 60-day performance data — scale winners, pause losers</div><div class="task-meta">Owner: Paid Ads + Strategist · Due: June 1</div></div>
+      <span class="task-priority pri-med">M3</span>
+    </div>
+    <div class="task-item" onclick="toggleTask(this)">
+      <div class="task-cb">✓</div>
+      <div style="flex:1"><div class="task-title">Build doctor referral program — structured incentive for referring physicians</div><div class="task-meta">Owner: Strategist + Client · Due: May 30</div></div>
+      <span class="task-priority pri-low">M3</span>
+    </div>
+  </div>
+</div><!-- end actions -->
+
+</div><!-- end main -->
+
+<script>
+// ── Date ──
+const d = new Date();
+document.getElementById('live-date').textContent = d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+
+// ── Tabs ──
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+
+// ── Plan Cards ──
+let completedCards = new Set();
+function togglePlanCard(el) {
+  el.classList.toggle('open');
+  updatePlanProgress();
+}
+function updatePlanProgress() {
+  const total = document.querySelectorAll('#plan-cards .phase-card').length;
+  const open = document.querySelectorAll('#plan-cards .phase-card.open').length;
+  document.getElementById('plan-progress-text').textContent = open + ' / ' + total + ' reviewed';
+  document.getElementById('plan-progress-bar').style.width = Math.round((open/total)*100) + '%';
+}
+
+// ── Task Items ──
+function toggleTask(el) {
+  el.classList.toggle('done');
+}
+
+// ── Filter plan by phase ──
+function filterPlanPhase(phase, el) {
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#plan-cards .phase-card').forEach(card => {
+    card.style.display = (phase === 'all' || card.dataset.phase === phase) ? '' : 'none';
+  });
+  document.querySelectorAll('#plan-cards .phase-pill').forEach(pill => {
+    if (phase === 'all') { pill.style.display = ''; return; }
+    const attr = pill.getAttribute('data-phase-label');
+    pill.style.display = (attr === phase) ? '' : 'none';
+  });
+  document.getElementById('plan-search').value = '';
+}
+
+// ── Search plan ──
+function filterPlan(q) {
+  q = q.toLowerCase().trim();
+  document.querySelectorAll('#plan-cards .phase-card').forEach(card => {
+    const text = (card.querySelector('.pc-title').textContent + ' ' + (card.dataset.search||'')).toLowerCase();
+    card.style.display = (!q || text.includes(q)) ? '' : 'none';
+  });
+  if (q) {
+    document.querySelectorAll('#plan-cards .phase-pill').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  } else {
+    document.querySelectorAll('#plan-cards .phase-pill').forEach(p => p.style.display = '');
+    document.querySelector('.filter-pill').classList.add('active');
+  }
+}
+</script>
+</body>
+</html>
